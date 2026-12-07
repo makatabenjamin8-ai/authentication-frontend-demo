@@ -1,0 +1,510 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #edfaff;
+  background: #05070b;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --ink: #edfaff;
+  --muted: #9baab7;
+  --accent: #47f5e4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 110%, rgba(25, 70, 91, 0.22), transparent 55%),
+    #05070b;
+  color: var(--ink);
+}
+
+.regisCont {
+  display: grid;
+  height: 100vh;
+  padding: 16px 24px;
+  place-items: center;
+}
+
+.registerShell {
+  position: relative;
+  width: min(100%, 980px);
+  padding: 16px clamp(20px, 4vw, 48px) 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  animation: register-arrive 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.registerShell::before {
+  display: none;
+}
+
+.registerHeader {
+  max-width: 680px;
+  margin: 0 auto 16px;
+  text-align: center;
+}
+
+.brand {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #edfaff;
+  font-family: "Manrope", sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+.eyebrow {
+  margin: 0 0 11px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.registerHeader h1 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+}
+
+.registerHeader h1 span {
+  color: #8efff3;
+}
+
+.intro {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.intro b {
+  font-weight: 500;
+}
+
+.warning {
+  color: #d7fff9;
+  font-weight: 700;
+}
+
+.registerPanels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.regisCardone,
+.regisCardtwo {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(190, 209, 222, 0.2);
+  border-radius: 20px;
+  background: rgba(5, 9, 15, 0.48);
+}
+
+.regisCardone {
+  animation: card-from-left 1050ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
+}
+
+.regisCardtwo {
+  animation: card-from-right 1050ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+}
+
+.regisCardone h2,
+.regisCardtwo h2 {
+  margin: 0 0 12px;
+  color: #e9faff;
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.field {
+  margin-bottom: 8px;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #d7e2eb;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 13px;
+  border: 1px solid rgba(190, 209, 222, 0.3);
+  border-radius: 11px;
+  outline: none;
+  background: rgba(5, 9, 15, 0.78);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+
+.field textarea {
+  min-height: 52px;
+  padding-top: 12px;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #91a6b7;
+  opacity: 1;
+}
+
+.field select:invalid {
+  color: #91a6b7;
+}
+
+.field select option {
+  background: #101720;
+  color: var(--ink);
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: rgba(71, 245, 228, 0.65);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--accent);
+  outline: 3px solid rgba(71, 245, 228, 0.13);
+  background-color: rgba(6, 14, 21, 0.96);
+  box-shadow: 0 0 18px rgba(71, 245, 228, 0.12);
+}
+
+.password-input-wrap {
+  position: relative;
+}
+
+.password-input-wrap input {
+  padding-right: 68px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 7px;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.password-toggle:hover {
+  transform: translateY(-50%);
+  background: transparent;
+  box-shadow: none;
+  color: #a4fff5;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.formFooter {
+  max-width: 460px;
+  margin: 14px auto 0;
+  text-align: center;
+}
+
+#registerBtn {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(105deg, #43e8ff, #25d7bd);
+  box-shadow:
+    0 0 0 1px rgba(171, 255, 250, 0.22),
+    0 0 24px rgba(42, 232, 214, 0.2);
+  color: #041417;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    box-shadow 200ms ease,
+    background 200ms ease;
+}
+
+#registerBtn:hover {
+  background: linear-gradient(105deg, #73f3ff, #4cebd0);
+  box-shadow:
+    0 0 0 1px rgba(171, 255, 250, 0.32),
+    0 0 30px rgba(42, 232, 214, 0.34);
+}
+
+#registerBtn:focus-visible {
+  outline: 3px solid rgba(71, 245, 228, 0.45);
+  outline-offset: 3px;
+}
+
+#registerBtn:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+#registerBtn span {
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+#registerMessage {
+  min-height: 14px;
+  margin: 8px 0 0;
+  color: #83fff2;
+  font-size: 13px;
+}
+
+.formFooter > p:last-child {
+  margin: 8px 0 0;
+  color: #a8b7c4;
+  font-size: 12px;
+}
+
+.formFooter a {
+  color: #8efff3;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.formFooter a:hover {
+  color: #c4f7ff;
+}
+
+.formFooter a:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@keyframes register-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes card-from-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-120px, 30px, 0) rotate(-8deg) scale(0.86);
+    filter: blur(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes card-from-right {
+  from {
+    opacity: 0;
+    transform: translate3d(120px, 30px, 0) rotate(8deg) scale(0.86);
+    filter: blur(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .regisCont {
+    padding: 8px 12px;
+  }
+
+  .registerShell {
+    padding: 8px 12px 4px;
+  }
+
+  .registerPanels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .registerHeader {
+    margin-bottom: 10px;
+  }
+
+  .brand {
+    margin-bottom: 8px;
+  }
+
+  .registerHeader h1 {
+    font-size: clamp(22px, 6vw, 30px);
+  }
+
+  .intro {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .regisCardone,
+  .regisCardtwo {
+    padding: 10px;
+  }
+
+  .regisCardone h2,
+  .regisCardtwo h2 {
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  .field label {
+    margin-bottom: 5px;
+    font-size: 11px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    min-height: 36px;
+    padding-right: 8px;
+    padding-left: 8px;
+    font-size: 11px;
+  }
+
+  .field textarea {
+    min-height: 44px;
+    padding-top: 8px;
+  }
+
+  .formFooter {
+    margin-top: 8px;
+  }
+
+  #registerBtn {
+    min-height: 42px;
+    font-size: 13px;
+  }
+
+  .formFooter > p:last-child {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 420px) {
+  .regisCont {
+    padding: 6px 8px;
+  }
+
+  .registerShell {
+    padding: 6px 6px 2px;
+  }
+
+  .registerPanels {
+    gap: 6px;
+  }
+
+  .regisCardone,
+  .regisCardtwo {
+    padding: 8px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    padding-right: 6px;
+    padding-left: 6px;
+    font-size: 10px;
+  }
+
+  .intro {
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 701px) {
+  .regisCardone .field,
+  .regisCardtwo .field {
+    display: grid;
+    grid-template-columns: minmax(78px, 0.7fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 8px;
+  }
+
+  .field label {
+    margin-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.textColor{
+  color: var(--accent);
+}

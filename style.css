@@ -1,0 +1,312 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #e9faff;
+  background: #05070b;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --ink: #edfaff;
+  --muted: #9baab7;
+  --accent: #47f5e4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 110%, rgba(25, 70, 91, 0.22), transparent 55%),
+    #05070b;
+  color: var(--ink);
+}
+
+.login-container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 100vh;
+  padding: 32px 20px;
+  place-items: center;
+}
+
+.login-card {
+  position: relative;
+  width: min(100%, 440px);
+  transform-origin: center;
+  padding: 52px 48px 32px;
+  overflow: hidden;
+  border: 1px solid rgba(205, 226, 237, 0.42);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(25, 32, 43, 0.94), rgba(9, 13, 20, 0.93));
+  animation: arrive 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  box-shadow: inset 0 0 10px 2px #47f5e4;
+}
+
+.login-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #43e8ff, #47f5e4 48%, #c4f7ff);
+  box-shadow: 0 0 20px rgba(71, 245, 228, 0.6);
+  content: "";
+}
+
+.brand-mark {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 28px;
+  border: 1px solid rgba(71, 245, 228, 0.28);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(71, 245, 228, 0.18), rgba(192, 220, 237, 0.08));
+  box-shadow: 0 0 22px rgba(71, 245, 228, 0.12);
+  color: #8efff3;
+  font-family: "Manrope", sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+  place-items: center;
+}
+
+.infinity-mark {
+  position: absolute;
+  top: 33px;
+  right: 36px;
+  color: #8efff3;
+  text-shadow: 0 0 18px rgba(71, 245, 228, 0.5);
+  font-family: "Manrope", sans-serif;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.eyebrow {
+  margin: 0 0 11px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+
+.login-card h1 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(30px, 7vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.heading-dot {
+  color: var(--accent);
+}
+
+.subtitle {
+  margin: 10px 0 34px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 9px;
+  color: #d7e2eb;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid rgba(190, 209, 222, 0.42);
+  border-radius: 13px;
+  outline: none;
+  background: rgba(5, 9, 15, 0.78);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  transition:
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    background-color 260ms ease;
+}
+
+.form-group input::placeholder {
+  color: #91a6b7;
+}
+
+.form-group input:hover {
+  border-color: rgba(71, 245, 228, 0.75);
+  box-shadow: 0 0 14px rgba(71, 245, 228, 0.1);
+}
+
+.form-group input:focus {
+  border-color: var(--accent);
+  outline: 3px solid rgba(71, 245, 228, 0.13);
+  background: rgba(6, 14, 21, 0.96);
+  box-shadow:
+    0 0 0 1px rgba(71, 245, 228, 0.2),
+    0 0 20px rgba(71, 245, 228, 0.15);
+}
+
+.password-input-wrap {
+  position: relative;
+}
+
+.password-input-wrap input {
+  padding-right: 68px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 8px;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.password-toggle:hover {
+  transform: translateY(-50%);
+  background: transparent;
+  box-shadow: none;
+  color: #a4fff5;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(105deg, #43e8ff, #25d7bd);
+  box-shadow:
+    0 0 0 1px rgba(171, 255, 250, 0.22),
+    0 0 24px rgba(42, 232, 214, 0.24);
+  color: #041417;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  transition:
+    box-shadow 260ms ease,
+    background 260ms ease,
+    color 260ms ease;
+}
+
+button:hover {
+  background: linear-gradient(105deg, #73f3ff, #4cebd0);
+  box-shadow:
+    0 0 0 1px rgba(171, 255, 250, 0.32),
+    0 0 32px rgba(42, 232, 214, 0.4);
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(71, 245, 228, 0.45);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.button-arrow {
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+#message {
+  min-height: 18px;
+  margin: 13px 0 0;
+  color: #83fff2;
+  font-size: 13px;
+  text-align: center;
+}
+
+.secure-note {
+  margin: 15px 5px 5px;
+  color: #a8b7c4;
+  font-size: 12px;
+  text-align: center;
+}
+
+.secure-note span {
+  padding-right: 4px;
+  color: #a9e8e5;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-360deg) translateY(-100vh) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0) translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 20px 16px;
+  }
+
+  .login-card {
+    padding: 44px 27px 28px;
+    border-radius: 24px;
+  }
+
+  .infinity-mark {
+    top: 26px;
+    right: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

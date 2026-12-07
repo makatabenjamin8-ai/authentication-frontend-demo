@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5ff" />
+    <title>LUMA-LOGIN LUMA</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="login-container">
+      <section class="login-card" aria-labelledby="login-title">
+        <div class="brand-mark" aria-hidden="true">L</div>
+        <span class="infinity-mark" aria-hidden="true">∞</span>
+
+        <p class="eyebrow">YOUR SPACE, JUST A SIGN-IN AWAY</p>
+        <h1 id="login-title">Welcome back<span class="heading-dot">.</span></h1>
+        <p class="subtitle">It’s lovely to have you here again.</p>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-input-wrap">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button class="password-toggle" type="button" aria-label="Show password" aria-controls="password" aria-pressed="false">SHOW</button>
+            </div>
+          </div>
+          <button type="submit" id="loginBtn">
+            <span>Sign in</span>
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+          <p id="message" aria-live="polite"></p>
+        </form>
+
+        <p class="secure-note">
+          <span aria-hidden="true">✦</span> Don't Have An Account, <a href="register.html"><b>CREATE ONE  NOW</b></a> Forgot Password <a href="forgotPassword.html">Forgot Password</a>
+        </p>
+      </section>
+    </main>
+    <script type="module" src="js/login.js"></script>
+  </body>
+</html>

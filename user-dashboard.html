@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="user.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <nav class="navbar">
+        <h2>User Dashboard</h2>
+        <button class="logout-btn" id="logoutBtn" type="button">LOGOUT</button>
+      </nav>
+      <main class="dashboard-content">
+        <h1>Welcome,<span id="userName"></span></h1>
+        <p>Welcome to your personal dashboard.</p>
+        <div class="cards">
+          <div class="card">
+            <h3>My Profile</h3>
+            <p>View and update your profile.</p>
+          </div>
+          <div class="card">
+            <h3>My Account</h3>
+            <p>Manage your account</p>
+          </div>
+          <div class="card">
+            <h3>Activities</h3>
+            <p>View your recent activities.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+    
+    <button
+    class="chat-launcher"
+    id="chatLauncher"
+    type="button"
+    aria-label="Open chat"
+    aria-expanded="false"
+    >
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-5.5a7.5 7.5 0 1 1 17-4Z"></path>
+      <path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"></path>
+    </svg>
+    </button>
+    <section class="chat-panel" id="chatPanel" aria-label="Chat" hidden>
+      <header class="chat-header">
+        <div>
+          <h2 id="chatTitle">Everyone</h2>
+            <p class="chat-status" id="chatStatus" role="status">Connecting...</p>
+        </div>
+        <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </header>
+    <section class="chat-roster" aria-label="Online users">
+      <h3>Online <span id="onlineUserCount">0</span></h3>
+      <button class="chat-everyone is-selected" id="chatEveryone" type="button" aria-pressed="true">Everyone</button>
+      <ul class="chat-user" id="chatUsers">
+        <li class="chat-users-empty">No online users</li>
+      </ul>
+    </section>
+    <ol class="chat-messages" id="chatMessages" aria-live="polite" aria-label="Chat messages">
+      <li class="chat-empty">No messages yet. Start a conversation!</li>
+    </ol>
+    <form class="chat-form" id="chatForm">
+      <label class="visually-hidden" for="chatInput">Type a message</label>
+      <input id="chatInput" name="message" type="text" placeholder="Type a message..." autocomplete="off" maxlength="2000" required />
+      <button  id="chatSend" type="submit" disabled>Send</button>
+    </form>
+    <p class="chat-send-error" id="chatSendError" role="alert" hidden></p>
+  </section>
+  <script src="node_modules/socket.io-client/dist/socket.io.js"></script>
+  <script  type="module" src="js/user.js"></script>
+  </body>
+</html>

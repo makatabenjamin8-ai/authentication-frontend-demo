@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05070b" />
+    <title>LUMA | Admin Dashboard</title>
+    <link rel="stylesheet" href="./js/superadmin.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <nav class="navbar" aria-label="Main navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">L</div>
+          <h2>LUMA<span>·</span> A D M I N</h2>
+        </div>
+        <div class="nav-actions">
+          <span class="admin-label">Administrator</span>
+          <button class="logout-btn" id="logoutBtn" type="button">Sign out</button>
+        </div>
+      </nav>
+      <main class="dashboard-content">
+        <section class="welcome-section" aria-labelledby="welcome-title">
+          <p class="eyebrow">ADMINISTRATION</p>
+          <h1 id="welcome-title">Welcome back, <span id="userName"></span><span class="heading-dot">.</span></h1>
+        </section>
+
+        <section aria-labelledby="overview-title">
+
+          <div class="section-heading">
+            <h2 id="overview-title">Overview</h2>
+            <span class="live-indicator">Live dashboard</span>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-label">Total users</span>
+              <p class="stat-value accent" id="total">—</p>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">New users</span>
+              <p class="stat-value" id="newtotal">—</p>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Orders</span>
+              <p class="stat-value">48</p>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">System status</span>
+              <p class="stat-value status-value">Online</p>
+            </article>
+          </div>
+          
+        </section>
+
+        <section class="users-section" aria-labelledby="users-title">
+          <div class="section-heading">
+            <h2 id="users-title">USERS</h2>
+            <span class="users-caption">REGISTERED ACCOUNTS</span>
+          </div>
+          
+          <div id="userContainer"></div>
+
+        </section>
+
+      
+      </main>
+    </div>
+
+    <dialog id="deleteDialog" aria-labelledby="deleteDialogTitle">
+      <div class="delete-dialog-content">
+        <p class="delete-dialog-eyebrow">CONFIRM ACTION</p>
+        <h3 id="deleteDialogTitle">Delete user?</h3>
+        <p class="delete-dialog-message">
+          Are you sure you want to delete <strong id="deleteDialogUser">this user</strong>?
+          This action cannot be undone.
+        </p>
+        <div class="delete-dialog-actions">
+          <button type="button" class="secondary-btn" id="cancelDeleteBtn">Cancel</button>
+          <button type="button" class="danger-btn" id="confirmDeleteBtn">Delete</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script  type="module" src="js/superadmin.js"></script>
+  </body>
+</html>
